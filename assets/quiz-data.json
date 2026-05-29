@@ -1,0 +1,386 @@
+{
+  "version": "0.2.0",
+  "meta": {
+    "quizId": "firstday-family-quiz",
+    "maxQuestions": 7,
+    "contentVersion": "2.0.0"
+  },
+  "emailGate": {
+    "heading": "Want your plan in your inbox?",
+    "teaserFallback": "We'll send your routine plus 3 picky-eater tricks our nutrition team actually uses with their own kids. No spam, easy to unsubscribe.",
+    "buttonLabel": "See my full results",
+    "proof": "Joining 1,000,000+ families.",
+    "incentive": "15% off your first order",
+    "nextStep": "q6",
+    "showBlurredPreview": true
+  },
+  "archetypes": {
+    "picky_eater_parent": {
+      "label": "Concerned Picky-Eater Parent",
+      "description": "You want your kid to actually eat well, but mealtime is a negotiation every day."
+    },
+    "whole_family_buyer": {
+      "label": "Whole-Family Buyer",
+      "description": "You're building one practical routine for everyone, not one-off fixes."
+    },
+    "teen_support": {
+      "label": "Teen Support",
+      "description": "You need age-appropriate support for energy, focus, and growth years."
+    },
+    "toddler_support": {
+      "label": "Toddler Support",
+      "description": "You're focused on simple routines and key foundations for early development."
+    },
+    "self_care_women": {
+      "label": "Women Buying for Self",
+      "description": "You want clean daily support for your own baseline, energy, and consistency."
+    }
+  },
+  "products": {
+    "kids_daily_multi": {
+      "title": "The \"No Junk\"™ Kids' Multi",
+      "subtitle": "Daily nutrition to support mood & behavior.",
+      "handle": "kids-enrichment-vitamin",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/gummies-kids-multi-vitamin.png?v=1770321829",
+      "whyThisFits": "Fills the gaps picky eating leaves behind.",
+      "benefits": ["Daily nutrient coverage", "Great for selective eaters", "No candy-style gimmicks"]
+    },
+    "kids_probiotic": {
+      "title": "Kids' 3-in-1 Pre+ Post+ Probiotic",
+      "subtitle": "To help improve immunity, digestion & oral health.",
+      "handle": "kids-belly-biotic",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/73.png?v=1762439670",
+      "whyThisFits": "Supports the immune system they're not building from food alone.",
+      "benefits": ["Gut support", "Immune support", "Kid-friendly routine"]
+    },
+    "teens_daily_multi": {
+      "title": "The \"No Junk\"™ Teens' Multi",
+      "subtitle": "Daily support for motivation & mood.",
+      "handle": "teens-kickstart-vitamin",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/Rebrand_Broad_Images_16.png?v=1762439551",
+      "whyThisFits": "Built for the nutrient demands of teenage growth years.",
+      "benefits": ["Teen-specific formula", "Motivation & mood support", "Clean ingredients"]
+    },
+    "teens_daily_focus": {
+      "title": "Teens' Daily Focus Brain Support",
+      "subtitle": "Support for memory, focus & learning.",
+      "handle": "teens-daily-focus",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/Product_Over_White.jpg?v=1759255674",
+      "whyThisFits": "Targeted nutrients for the years focus matters most.",
+      "benefits": ["Focus support nutrients", "Everyday foundation", "Built for teen routines"]
+    },
+    "teens_probiotic": {
+      "title": "Teens' 3-in-1 Pre+ Post+ Probiotic",
+      "subtitle": "Gut health support for immunity & skin health.",
+      "handle": "teens-gut-sustainer",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/71.png?v=1762439709",
+      "whyThisFits": "Gut health directly affects the skin and energy teens care about.",
+      "benefits": ["Skin health support", "Immune support", "Teen-friendly routine"]
+    },
+    "toddler_foundation": {
+      "title": "The \"No Junk\"™ Toddlers' Multi",
+      "subtitle": "Support for development when it matters most.",
+      "handle": "the-no-junk-toddlers-multivitamin",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/Multi_Toddlers-Gummies_Shadow_White.jpg?v=1762439694",
+      "whyThisFits": "Gentle, methylated — safe for small systems.",
+      "benefits": ["Early nutrition basics", "Low-friction routine", "Parent-friendly dosing"]
+    },
+    "toddlers_probiotic": {
+      "title": "Toddlers' 3-in-1 Pre+ Post+ Probiotic",
+      "subtitle": "For softer, easier to pass stools.",
+      "handle": "toddlers-3-in-1-probiotic",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/ProductOverWhite.jpg?v=1767109839",
+      "whyThisFits": "Early gut support builds the foundation for immunity.",
+      "benefits": ["Gentle digestion support", "Immune foundation", "Toddler-safe formula"]
+    },
+    "womens_daily_multi": {
+      "title": "The \"No Junk\"™ Women's Multi",
+      "subtitle": "All-day support for women.",
+      "handle": "womens-supercharge-vitamin",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/Rebrand_Broad_Images_17.png?v=1762439533",
+      "whyThisFits": "Same clean standard we set for the kids — pointed at you.",
+      "benefits": ["Daily baseline", "Clean formula", "No fluff add-ons"]
+    },
+    "womens_probiotic": {
+      "title": "Women's 3-in-1 Pre+ Post+ Probiotic",
+      "subtitle": "For digestion, bloating & feminine health.",
+      "handle": "womens-good-gut",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/70.png?v=1762439710",
+      "whyThisFits": "Gut health is the foundation for everything else you're trying to fix.",
+      "benefits": ["Digestion support", "Bloating relief", "Feminine health"]
+    },
+    "family_bundle": {
+      "title": "Kids' TLC Starter Pack",
+      "subtitle": "Daily nutrition plus support for digestion, gut health & immunity.",
+      "handle": "kids-tlc-starter-pack",
+      "image": "https://cdn.shopify.com/s/files/1/0028/0533/4131/files/Rebrand_Broad_Images_19.png?v=1762439610",
+      "whyThisFits": "One box, whole-family coverage, bundle savings.",
+      "benefits": ["Built for households", "Bundle savings", "Simple replenishment"]
+    }
+  },
+  "results": {
+    "picky_eater_parent": {
+      "headline": "Your kid's routine should be easier than this.",
+      "teaser": "We matched your quiz pattern to a picky-eater support stack.",
+      "products": ["kids_daily_multi", "kids_probiotic"]
+    },
+    "whole_family_buyer": {
+      "headline": "A family routine beats one-off fixes.",
+      "teaser": "You're a strong fit for a household-focused stack.",
+      "products": ["family_bundle", "kids_daily_multi", "womens_daily_multi"]
+    },
+    "teen_support": {
+      "headline": "Support for the teenage growth + focus phase.",
+      "teaser": "You're matched to a teen-forward routine.",
+      "products": ["teens_daily_multi", "teens_daily_focus", "teens_probiotic"]
+    },
+    "toddler_support": {
+      "headline": "Keep toddler nutrition simple and consistent.",
+      "teaser": "You're matched to a low-friction toddler stack.",
+      "products": ["toddler_foundation", "toddlers_probiotic"]
+    },
+    "self_care_women": {
+      "headline": "You need a consistent adult baseline first.",
+      "teaser": "You're matched to a women-first routine.",
+      "products": ["womens_daily_multi", "womens_probiotic"]
+    }
+  },
+  "shortVariantQuestions": ["q1", "q4", "q5"],
+  "questions": [
+    {
+      "id": "q1",
+      "order": 1,
+      "type": "image_tiles",
+      "title": "Who are you shopping for right now?",
+      "subtitle": "Pick the one closest to your reality — we'll handle the rest.",
+      "choices": [
+        {
+          "id": "q1_kid_picky",
+          "label": "My picky eater",
+          "image": "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=700&q=80",
+          "next": "q2",
+          "scores": { "picky_eater_parent": 3, "whole_family_buyer": 1 }
+        },
+        {
+          "id": "q1_family",
+          "label": "My whole family",
+          "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700&q=80",
+          "next": "q2",
+          "scores": { "whole_family_buyer": 3, "picky_eater_parent": 1 }
+        },
+        {
+          "id": "q1_teen",
+          "label": "A teen",
+          "image": "https://firstday.com/cdn/shop/articles/pexels-george-dolgikh-551816-1326947.jpg?v=1758464247&width=700",
+          "next": "q3",
+          "scores": { "teen_support": 4 }
+        },
+        {
+          "id": "q1_myself",
+          "label": "Myself",
+          "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80",
+          "next": "q3",
+          "scores": { "self_care_women": 4 }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "order": 2,
+      "type": "image_tiles",
+      "title": "What's making this hard right now?",
+      "choices": [
+        {
+          "id": "q2_gaps",
+          "label": "Picky eating — worried about nutrient gaps",
+          "image": "https://images.unsplash.com/photo-1477413114673-6708cad13418?w=700&q=80",
+          "next": "q4",
+          "scores": { "picky_eater_parent": 3, "toddler_support": 1 }
+        },
+        {
+          "id": "q2_energy_sleep",
+          "label": "Low energy, mood dips, or poor sleep",
+          "image": "https://images.unsplash.com/photo-1672928499632-1d040212e3f4?w=700&q=80",
+          "next": "q4",
+          "scores": { "whole_family_buyer": 2, "self_care_women": 2 }
+        },
+        {
+          "id": "q2_focus",
+          "label": "Focus and attention at school",
+          "image": "https://images.unsplash.com/photo-1560785496-3c9d27877182?w=700&q=80",
+          "next": "q4",
+          "scores": { "teen_support": 3, "picky_eater_parent": 1 }
+        },
+        {
+          "id": "q2_immune_gut",
+          "label": "Getting sick too often or digestion issues",
+          "image": "https://images.unsplash.com/photo-1584650000640-a70adafd062e?w=700&q=80",
+          "next": "q4",
+          "scores": { "picky_eater_parent": 1, "whole_family_buyer": 2, "toddler_support": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "order": 3,
+      "type": "image_tiles",
+      "title": "How old is the primary person?",
+      "choices": [
+        {
+          "id": "q3_toddler",
+          "label": "2-4",
+          "image": "https://images.unsplash.com/photo-1613794713137-a78aba4be84a?w=700&q=80",
+          "next": "q4",
+          "scores": { "toddler_support": 4, "picky_eater_parent": 1 }
+        },
+        {
+          "id": "q3_child",
+          "label": "5-12",
+          "image": "https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=700&q=80",
+          "next": "q4",
+          "scores": { "picky_eater_parent": 3, "whole_family_buyer": 1 }
+        },
+        {
+          "id": "q3_teen",
+          "label": "13-18",
+          "image": "https://images.unsplash.com/photo-1653157900201-7b98a214f700?w=700&q=80",
+          "next": "q4",
+          "scores": { "teen_support": 4 }
+        },
+        {
+          "id": "q3_adult",
+          "label": "18+",
+          "image": "https://images.unsplash.com/photo-1552650272-b8a34e21bc4b?w=700&q=80",
+          "next": "q4",
+          "scores": { "self_care_women": 3, "whole_family_buyer": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "order": 4,
+      "type": "image_tiles",
+      "title": "Have you tried other vitamins before?",
+      "subtitle": "This tells us the most about what you actually need.",
+      "choices": [
+        {
+          "id": "q4_rejected",
+          "label": "Yes, but they wouldn't take them",
+          "image": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=700&q=80",
+          "next": "q5",
+          "scores": { "picky_eater_parent": 4, "toddler_support": 1 }
+        },
+        {
+          "id": "q4_unimpressed",
+          "label": "Yes, but I wasn't impressed with the product",
+          "image": "https://images.unsplash.com/photo-1664216294573-b28282de564b?w=700&q=80",
+          "next": "q5",
+          "scores": { "self_care_women": 2, "whole_family_buyer": 2 }
+        },
+        {
+          "id": "q4_first",
+          "label": "No, this would be our first",
+          "image": "https://images.unsplash.com/photo-1713942588589-ca3849ebd5c0?w=700&q=80",
+          "next": "q5",
+          "scores": { "toddler_support": 2, "picky_eater_parent": 1, "whole_family_buyer": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "order": 5,
+      "type": "image_tiles",
+      "title": "What matters most when you actually buy one?",
+      "choices": [
+        {
+          "id": "q5_clean",
+          "label": "Clean ingredients",
+          "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=80",
+          "next": "email_gate",
+          "scores": { "self_care_women": 2, "whole_family_buyer": 2 }
+        },
+        {
+          "id": "q5_taste",
+          "label": "Kid acceptance — they'll actually take it",
+          "image": "https://images.unsplash.com/photo-1548289227-b7d966b70003?w=700&q=80",
+          "next": "email_gate",
+          "scores": { "picky_eater_parent": 3, "toddler_support": 2 }
+        },
+        {
+          "id": "q5_value",
+          "label": "Best value per month",
+          "image": "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?w=700&q=80",
+          "next": "email_gate",
+          "scores": { "whole_family_buyer": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "order": 6,
+      "type": "multi_select",
+      "title": "Any dietary needs we should know about?",
+      "subtitle": "Select all that apply.",
+      "maxSelect": 3,
+      "choices": [
+        {
+          "id": "q6_vegan",
+          "label": "Vegan / plant-based",
+          "image": "https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=700&q=80",
+          "next": "q7",
+          "scores": { "self_care_women": 1 }
+        },
+        {
+          "id": "q6_nodyes",
+          "label": "No artificial dyes or flavors",
+          "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80",
+          "next": "q7",
+          "scores": { "picky_eater_parent": 1, "toddler_support": 1 }
+        },
+        {
+          "id": "q6_allergy",
+          "label": "Allergy-friendly (top 8 free)",
+          "image": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=700&q=80",
+          "next": "q7",
+          "scores": { "picky_eater_parent": 1, "toddler_support": 1 }
+        },
+        {
+          "id": "q6_none",
+          "label": "No special dietary needs",
+          "image": "https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=700&q=80",
+          "next": "q7",
+          "scores": { "whole_family_buyer": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "order": 7,
+      "type": "image_tiles",
+      "title": "How do you want to get started?",
+      "choices": [
+        {
+          "id": "q7_subscribe",
+          "label": "Subscribe & save (best value)",
+          "image": "https://images.unsplash.com/photo-1559087316-f8860a97e7ba?w=700&q=80",
+          "next": "results",
+          "scores": { "whole_family_buyer": 3, "self_care_women": 1 }
+        },
+        {
+          "id": "q7_once",
+          "label": "One-time purchase to try",
+          "image": "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=700&q=80",
+          "next": "results",
+          "scores": { "picky_eater_parent": 1, "teen_support": 1 }
+        },
+        {
+          "id": "q7_notsure",
+          "label": "Not sure yet",
+          "image": "https://images.unsplash.com/photo-1544243747-b8ca15da2450?w=700&q=80",
+          "next": "results",
+          "scores": { "toddler_support": 1 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "quiz",
+      "settings": {
+        "config_asset": "quiz-data.json",
+        "eyebrow": "Personalized quiz",
+        "heading": "Find the right wellness routine in under 2 minutes",
+        "subheading": "Smart recommendations for your family stage, goals, and daily reality.",
+        "email_heading": "Want your plan in your inbox?",
+        "email_teaser_fallback": "We'll send your routine plus 3 picky-eater tricks our nutrition team actually uses with their own kids. No spam, easy to unsubscribe.",
+        "email_button_label": "See my full results",
+        "return_offer_code": "WELCOME20",
+        "return_offer_message": "Returning offer unlocked: <strong>20% off first order</strong> with code <code>WELCOME20</code>.",
+        "show_demo_panel": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

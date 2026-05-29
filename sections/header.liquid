@@ -1,0 +1,87 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner page-width">
+    <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="First Day home">
+      {%- if section.settings.logo != blank -%}
+        {{
+          section.settings.logo
+          | image_url: width: 180
+          | image_tag: class: 'site-header__logo-img', alt: shop.name, widths: '90, 120, 180'
+        }}
+      {%- else -%}
+        {% render 'logo' %}
+      {%- endif -%}
+    </a>
+
+    <nav class="site-header__nav" aria-label="Main">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="{{ routes.account_login_url }}">Log in</a>
+      <a href="{{ routes.cart_url }}" class="site-header__cart">
+        Cart
+        <span class="site-header__cart-count">({{ cart.item_count }})</span>
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="site-header__menu-toggle"
+      aria-expanded="false"
+      aria-controls="SiteHeaderNavMobile"
+      data-mobile-nav-toggle
+    >
+      Menu
+    </button>
+  </div>
+
+  <nav
+    id="SiteHeaderNavMobile"
+    class="site-header__nav site-header__nav--mobile"
+    aria-label="Mobile"
+    hidden
+    data-mobile-nav
+  >
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {%- endfor -%}
+    <a href="{{ routes.account_login_url }}">Log in</a>
+    <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+  </nav>
+</header>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('[data-mobile-nav-toggle]');
+    var nav = document.querySelector('[data-mobile-nav]');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      nav.hidden = open;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

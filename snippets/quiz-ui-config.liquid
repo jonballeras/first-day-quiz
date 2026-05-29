@@ -1,0 +1,21 @@
+{%- comment -%}
+  Merchandising-only overrides. Quiz logic lives in assets/quiz-data.json.
+{%- endcomment -%}
+<script type="application/json" id="QuizUiConfig-{{ section.id }}">
+{
+  "header": {
+    "eyebrow": {{ section.settings.eyebrow | json }},
+    "heading": {{ section.settings.heading | json }},
+    "subheading": {{ section.settings.subheading | json }}
+  },
+  "emailGate": {
+    "heading": {{ section.settings.email_heading | json }},
+    "teaserFallback": {{ section.settings.email_teaser_fallback | json }},
+    "buttonLabel": {{ section.settings.email_button_label | json }}
+  },
+  "returnOffer": {
+    "code": {{ section.settings.return_offer_code | json }},
+    "message": {{ section.settings.return_offer_message | json }}
+  }
+}
+</script>

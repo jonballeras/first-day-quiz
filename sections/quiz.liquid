@@ -1,0 +1,153 @@
+{%- comment -%}
+  COPY RULES:
+  - Friendly, candid, proof-led. No medical claims.
+  - No "miracle", "cure", "treat", "heal".
+  - Talk to the buyer (usually a parent), not the user (often a kid).
+  - Acknowledge the messiness ("mealtime is a negotiation").
+  - Always give the user an out (skip, retake, email instead).
+{%- endcomment -%}
+
+{{ 'quiz.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="firstday-quiz-{{ section.id }}"
+  class="fdq-section"
+  data-firstday-quiz
+  data-quiz-config-url="{{ section.settings.config_asset | strip | default: 'quiz-data.json' | asset_url }}"
+  data-debug-pipeline="{{ section.settings.show_demo_panel }}"
+>
+  {% render 'quiz-ui-config', section: section %}
+
+  {%- if section.settings.show_demo_panel -%}
+    <button class="fdq-demo-toggle" type="button" data-toggle-demo>Show Demo Pipeline</button>
+  {%- endif -%}
+
+  <div class="fdq-shell">
+    <header class="fdq-header" data-fdq-hero>
+      <div class="fdq-hero-copy" data-hero-copy>
+        {% if section.settings.eyebrow != blank %}
+          <p class="fdq-eyebrow" data-ui-eyebrow>{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        <h1 data-ui-heading data-hero-headline>{{ section.settings.heading }}</h1>
+        {% if section.settings.subheading != blank %}
+          <p class="fdq-subheading" data-ui-subheading data-hero-sub>{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+      <div class="fdq-stage" data-quiz-stage></div>
+      <div data-quiz-progress></div>
+      <nav class="fdq-nav" data-quiz-nav aria-label="Quiz navigation"></nav>
+    </header>
+
+    <main data-quiz-content>
+      {% render 'quiz-question' %}
+    </main>
+  </div>
+
+  {%- if section.settings.show_demo_panel -%}
+    <aside class="fdq-pipeline" data-pipeline-wrap>
+      <h3>Demo: Data Pipeline</h3>
+      <p>Mocked events for profile updates, flow assignment, and conversion tracking.</p>
+      <div class="fdq-pipeline-logs" data-pipeline-logs></div>
+    </aside>
+  {%- endif -%}
+</section>
+
+<script src="{{ 'quiz-engine.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quiz-data-layer.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quiz-app.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "First Day Quiz",
+  "tag": "section",
+  "class": "section-firstday-quiz",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Quiz logic (questions, branching, scoring) is defined in assets/quiz-data.json. See docs/architecture.md."
+    },
+    {
+      "type": "text",
+      "id": "config_asset",
+      "label": "Config asset filename",
+      "default": "quiz-data.json",
+      "info": "Theme asset file. Production may use metaobjects via a Liquid-generated JSON endpoint."
+    },
+    {
+      "type": "header",
+      "content": "Page copy (merchandising)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "4.8 stars | 1,000,000+ families"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your family's best-fit supplement plan"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Answer a few fast questions and we'll map you to the right routine."
+    },
+    {
+      "type": "header",
+      "content": "Email gate copy"
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "label": "Heading",
+      "default": "Unlock your personalized plan"
+    },
+    {
+      "type": "text",
+      "id": "email_teaser_fallback",
+      "label": "Teaser fallback",
+      "default": "You're almost done — enter your email to see your full results."
+    },
+    {
+      "type": "text",
+      "id": "email_button_label",
+      "label": "Submit button",
+      "default": "See my full results"
+    },
+    {
+      "type": "header",
+      "content": "Returning visitor offer"
+    },
+    {
+      "type": "text",
+      "id": "return_offer_code",
+      "label": "Discount code",
+      "default": "WELCOME20"
+    },
+    {
+      "type": "html",
+      "id": "return_offer_message",
+      "label": "Offer message (HTML)",
+      "default": "Returning offer unlocked: <strong>20% off first order</strong> with code <code>WELCOME20</code>."
+    },
+    {
+      "type": "header",
+      "content": "Demo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_demo_panel",
+      "label": "Show data pipeline panel",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "First Day Quiz"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,96 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__top page-width">
+    <div class="site-footer__brand">
+      <a href="{{ routes.root_url }}" class="site-footer__logo" aria-label="First Day home">
+        {% render 'logo', color: '#ffffff' %}
+      </a>
+      <p class="site-footer__tagline">{{ section.settings.tagline }}</p>
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="site-footer__links" aria-label="Shop">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="site-footer__newsletter">
+      <h2>{{ section.settings.newsletter_heading }}</h2>
+      {% form 'customer', class: 'site-footer__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="FooterEmail">Email</label>
+        <input
+          id="FooterEmail"
+          type="email"
+          name="contact[email]"
+          placeholder="Email"
+          required
+        >
+        <button type="submit">Join</button>
+      {% endform %}
+    </div>
+  </div>
+
+  <div class="site-footer__bottom page-width">
+    <p class="site-footer__legal">
+      &copy; {{ 'now' | date: '%Y' }} First Day. Statements have not been
+      evaluated by the FDA. Not intended to diagnose, treat, cure,
+      or prevent any disease.
+    </p>
+    <div class="site-footer__social">
+      {%- if section.settings.social_instagram != blank -%}
+        <a href="{{ section.settings.social_instagram }}" rel="noopener">Instagram</a>
+      {%- endif -%}
+      {%- if section.settings.social_tiktok != blank -%}
+        <a href="{{ section.settings.social_tiktok }}" rel="noopener">TikTok</a>
+      {%- endif -%}
+      {%- if section.settings.social_facebook != blank -%}
+        <a href="{{ section.settings.social_facebook }}" rel="noopener">Facebook</a>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Family wellness, designed with experts. 1,000,000+ families trust First Day."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Get the newsletter"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    }
+  ]
+}
+{% endschema %}
