@@ -14,6 +14,14 @@
     "nextStep": "q6",
     "showBlurredPreview": true
   },
+  "landingVariants": {
+    "returningIdle": {
+      "heading": "Still curious? We saved your spot.",
+      "subheading": "Three quick questions — we'll find the right routine for your family.",
+      "shortCtaLabel": "Try the 3-question version",
+      "fullCtaLabel": "Take the full quiz"
+    }
+  },
   "archetypes": {
     "picky_eater_parent": {
       "label": "Concerned Picky-Eater Parent",
@@ -29,7 +37,7 @@
     },
     "toddler_support": {
       "label": "Toddler Support",
-      "description": "You're focused on simple routines and key foundations for early development."
+      "description": "You want something simple and safe for the earliest years — no overthinking, just coverage."
     },
     "self_care_women": {
       "label": "Women Buying for Self",
@@ -121,27 +129,27 @@
   "results": {
     "picky_eater_parent": {
       "headline": "Your kid's routine should be easier than this.",
-      "teaser": "We matched your quiz pattern to a picky-eater support stack.",
+      "teaser": "We built a routine around the gaps picky eating leaves behind.",
       "products": ["kids_daily_multi", "kids_probiotic"]
     },
     "whole_family_buyer": {
       "headline": "A family routine beats one-off fixes.",
-      "teaser": "You're a strong fit for a household-focused stack.",
+      "teaser": "One box for the whole family. No juggling five different bottles.",
       "products": ["family_bundle", "kids_daily_multi", "womens_daily_multi"]
     },
     "teen_support": {
       "headline": "Support for the teenage growth + focus phase.",
-      "teaser": "You're matched to a teen-forward routine.",
+      "teaser": "Built for the years when energy, focus, and growth matter most.",
       "products": ["teens_daily_multi", "teens_daily_focus", "teens_probiotic"]
     },
     "toddler_support": {
       "headline": "Keep toddler nutrition simple and consistent.",
-      "teaser": "You're matched to a low-friction toddler stack.",
+      "teaser": "Simple, safe, and designed for their earliest years.",
       "products": ["toddler_foundation", "toddlers_probiotic"]
     },
     "self_care_women": {
-      "headline": "You need a consistent adult baseline first.",
-      "teaser": "You're matched to a women-first routine.",
+      "headline": "Your turn. Same standards, pointed at you.",
+      "teaser": "Same clean standard we set for the kids — now it's your turn.",
       "products": ["womens_daily_multi", "womens_probiotic"]
     }
   },
@@ -174,6 +182,13 @@
           "image": "https://firstday.com/cdn/shop/articles/pexels-george-dolgikh-551816-1326947.jpg?v=1758464247&width=700",
           "next": "q3",
           "scores": { "teen_support": 4 }
+        },
+        {
+          "id": "q1_toddler",
+          "label": "A toddler",
+          "image": "https://images.unsplash.com/photo-1613794713137-a78aba4be84a?w=700&q=80",
+          "next": "q4",
+          "scores": { "toddler_support": 4, "picky_eater_parent": 1 }
         },
         {
           "id": "q1_myself",
@@ -224,7 +239,10 @@
       "id": "q3",
       "order": 3,
       "type": "image_tiles",
-      "title": "How old is the primary person?",
+      "title": "How old are they?",
+      "selfPath": {
+        "title": "How old are you?"
+      },
       "choices": [
         {
           "id": "q3_toddler",
@@ -262,6 +280,12 @@
       "type": "image_tiles",
       "title": "Have you tried other vitamins before?",
       "subtitle": "This tells us the most about what you actually need.",
+      "selfPath": {
+        "choiceOverrides": {
+          "q4_rejected": { "label": "Yes, but I wouldn't take them" },
+          "q4_first": { "label": "No, this would be my first" }
+        }
+      },
       "choices": [
         {
           "id": "q4_rejected",

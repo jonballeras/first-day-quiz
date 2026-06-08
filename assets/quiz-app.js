@@ -20,7 +20,7 @@
     },
     whole_family_buyer: {
       headline: "One routine the whole family will actually keep.",
-      sub: "You've trusted us with the kids. Here's the simplest stack for everyone.",
+      sub: "You've trusted us with the kids. Here's the simplest routine for everyone.",
       items: [
         { handle: "kids-tlc-starter-pack", title: "Kids' TLC Starter Pack" },
         { handle: "kids-enrichment-vitamin", title: "The \"No Junk\"™ Kids' Multi" },
@@ -28,7 +28,7 @@
       ]
     },
     teen_support: {
-      headline: "Mood, skin, focus — supported.",
+      headline: "Mood, focus, growth — covered.",
       sub: "Built for teens who want to feel like themselves on a regular Tuesday.",
       items: [
         { handle: "teens-kickstart-vitamin", title: "The \"No Junk\"™ Teens' Multi" },
@@ -37,7 +37,7 @@
       ]
     },
     toddler_support: {
-      headline: "Gentle, methylated, parent-approved.",
+      headline: "Gentle, clean, parent-approved.",
       sub: "A first vitamin you can actually feel good about giving them.",
       items: [
         { handle: "the-no-junk-toddlers-multivitamin", title: "The \"No Junk\"™ Toddlers' Multi" },
@@ -55,10 +55,11 @@
   };
 
   // --- Returning visitor state ---
+  var HERO_IMG_DEFAULT = "https://firstday.com/cdn/shop/articles/image_11_1.png?v=1771256967&width=3000";
   var HERO_VARIANTS = {
-    new:               { h: "Find the right wellness routine in under 2 minutes.", s: "Smart recommendations for your family stage, goals, and daily reality." },
-    returning_idle:    { h: "Welcome back. Ready to find your routine?", s: "Three quick questions and we'll send your plan." },
-    returning_partial: { h: "Pick up where you left off.", s: "You're {pct}% of the way there. Two more taps and you're done." },
+    new:               { h: "Find your family's vitamin routine in under 2 minutes.", s: "Real recommendations based on your family, your goals, and your daily reality.", img: HERO_IMG_DEFAULT, alt: "First Day vitamins" },
+    returning_idle:    { h: "Welcome back. Ready to find your routine?", s: "Three quick questions and we'll send your plan.", img: "https://images.unsplash.com/photo-1758598737810-7489fde716af?w=1400&q=80&fit=crop", alt: "A parent and child sharing a relaxed moment together" },
+    returning_partial: { h: "Pick up where you left off.", s: "You're {pct}% of the way there. Two more taps and you're done.", img: "https://images.unsplash.com/photo-1557176278-3326a3193580?w=1400&q=80&fit=crop", alt: "A parent and child walking forward together on the shore" },
     completed:         { h: "Here's the routine we matched you to.", s: "Want to tweak it? Retake the quiz any time." }
   };
 
@@ -71,6 +72,13 @@
   }
 
   global.getVisitorState = getVisitorState;
+
+  global.fdqResetDemo = function () {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("fdq_seen_landing");
+    sessionStorage.removeItem(SESSION_KEY);
+    window.location.replace(window.location.pathname);
+  };
 
   function nowIso() {
     return new Date().toISOString();
@@ -104,9 +112,10 @@
     return created;
   }
 
-  function addBundleToCart(archetype, dl) {
+  function addBundleToCart(archetype, dl, redirectTo) {
     var bundle = ARCHETYPE_BUNDLES[archetype];
     if (!bundle) return;
+    var dest = redirectTo || "/cart";
 
     dl.trackEvent("fast_path_clicked", { archetype: archetype, items: bundle.items, sessionId: getSessionId() });
 
@@ -136,7 +145,7 @@
           return;
         }
         dl.trackEvent("fast_path_added", { archetype: archetype });
-        window.location.href = "/cart";
+        window.location.href = dest;
       })
       .catch(function () {
         window.location.href = "/products/" + bundle.items[0].handle;
@@ -336,6 +345,7 @@
   };
 
   QuizApp.prototype.bootstrapState = function () {
+    this._initialVisitorState = getVisitorState();
     var existing = getStoredState();
     var urlStep = this.getUrlStep();
 
@@ -359,6 +369,7 @@
 
     if (existing && existing.inProgress && !existing.completed) {
       this.state = existing;
+      this._showResumeBanner = true;
       var isNewSession = existing.sessionId !== getSessionId();
       if (isNewSession && !urlStep) {
         this.state.view = "landing";
@@ -412,13 +423,27 @@
         return;
       }
 
+      var beginShort = e.target.closest("[data-action='begin-quiz-short']");
+      if (beginShort) {
+        e.preventDefault();
+        self.state.mode = "short";
+        self.state.view = "question";
+        self.state.inProgress = true;
+        self.state.currentQuestionId = self.getFirstQuestionId("short");
+        self.state.sessionId = self.dl.sessionId;
+        self.persist();
+        self.render(true);
+        return;
+      }
+
       var begin = e.target.closest("[data-action='begin-quiz']");
       if (begin) {
         e.preventDefault();
         self.state.view = "question";
         self.state.inProgress = true;
         if (!self.state._resumeAfterLanding) {
-          self.state.currentQuestionId = self.getFirstQuestionId();
+          self.state.mode = "full";
+          self.state.currentQuestionId = self.getFirstQuestionId("full");
         }
         delete self.state._resumeAfterLanding;
         self.state.sessionId = self.dl.sessionId;
@@ -577,7 +602,7 @@
   QuizApp.prototype._resolveShortNext = function (nextStep) {
     var shortIds = this.data.shortVariantQuestions || [];
     if (nextStep === "results") return "results";
-    if (nextStep === "email_gate") return "email_gate";
+    if (nextStep === "email_gate") return "results";
     if (shortIds.indexOf(nextStep) > -1) return nextStep;
     var currentIdx = shortIds.indexOf(this.state.currentQuestionId);
     if (currentIdx > -1 && currentIdx < shortIds.length - 1) {
@@ -727,10 +752,34 @@
   QuizApp.prototype.renderLanding = function () {
     this.stageEl.textContent = "";
     var isResume = !!this.state._resumeAfterLanding;
+    var isReturningIdle = !isResume && this._initialVisitorState === "returning_idle";
+
+    var heroState = isReturningIdle ? "returning_idle" : (isResume ? "returning_partial" : "new");
+    var hero = HERO_VARIANTS[heroState] || HERO_VARIANTS["new"];
+    var heroImg = hero.img || HERO_IMG_DEFAULT;
+    var heroAlt = hero.alt || "First Day vitamins";
+    var imgTag = '<img class="fdq-landing__hero-img" src="' + heroImg + '" alt="' + heroAlt + '" width="1200" height="630" decoding="async" />';
+
+    if (isReturningIdle && this.data.landingVariants && this.data.landingVariants.returningIdle) {
+      var rv = this.data.landingVariants.returningIdle;
+      var headlineEl = this.root.querySelector("[data-hero-headline]");
+      var subEl = this.root.querySelector("[data-hero-sub]");
+      if (headlineEl) headlineEl.textContent = rv.heading;
+      if (subEl) subEl.textContent = rv.subheading;
+
+      this.contentEl.innerHTML =
+        '<div class="fdq-landing">' +
+        imgTag +
+        '<button type="button" class="btn fdq-cta fdq-landing__cta" data-action="begin-quiz-short">' + (rv.shortCtaLabel || 'Try the 3-question version') + '</button>' +
+        '<button type="button" class="btn btn--soft fdq-landing__cta" data-action="begin-quiz">' + (rv.fullCtaLabel || 'Take the full quiz') + '</button>' +
+        '</div>';
+      return;
+    }
+
     var ctaLabel = isResume ? "Continue where I left off" : "Take the quiz";
     this.contentEl.innerHTML =
       '<div class="fdq-landing">' +
-      '<img class="fdq-landing__hero-img" src="https://firstday.com/cdn/shop/articles/image_11_1.png?v=1771256967&width=3000" alt="First Day vitamins" />' +
+      imgTag +
       '<button type="button" class="btn fdq-cta fdq-landing__cta" data-action="begin-quiz">' + ctaLabel + '</button>' +
       '</div>';
   };
@@ -760,9 +809,18 @@
     }
     this.stageEl.textContent = this.state.mode === "short" ? "Short Quiz" : "Full Quiz";
 
-    var html =
+    var isSelfPath = this.state.answers.q1 && this.state.answers.q1.indexOf("q1_myself") > -1;
+    var title = (isSelfPath && question.selfPath && question.selfPath.title) || question.title;
+
+    var html = "";
+    if (this._showResumeBanner) {
+      html += '<div class="fdq-resume-banner">Welcome back — we saved your progress.</div>';
+      this._showResumeBanner = false;
+    }
+
+    html +=
       '<div class="fdq-question-wrap"><h2>' +
-      question.title +
+      title +
       "</h2>" +
       (question.subtitle ? "<p>" + question.subtitle + "</p>" : "") +
       '<div class="fdq-choice-grid fdq-type-' +
@@ -771,15 +829,19 @@
 
     for (var i = 0; i < question.choices.length; i += 1) {
       var c = question.choices[i];
+      var label = c.label;
+      if (isSelfPath && question.selfPath && question.selfPath.choiceOverrides && question.selfPath.choiceOverrides[c.id]) {
+        label = question.selfPath.choiceOverrides[c.id].label;
+      }
       html +=
         '<button type="button" class="fdq-choice" data-question-id="' +
         question.id +
         '" data-choice-id="' +
         c.id +
         '">';
-      if (c.image) html += '<img src="' + c.image + '" alt="' + c.label + '"/>';
+      if (c.image) html += '<img src="' + c.image + '" alt="' + label + '"/>';
       if (c.icon) html += '<span class="fdq-choice-icon">' + c.icon + "</span>";
-      html += '<span class="fdq-choice-label">' + c.label + "</span></button>";
+      html += '<span class="fdq-choice-label">' + label + "</span></button>";
     }
 
     html += "</div>";
@@ -886,7 +948,7 @@
 
     var eyebrow = returning
       ? "Welcome back — here's the routine we saved for you"
-      : "Your personalized result";
+      : "Here's what we'd recommend for your family";
 
     var html =
       '<div class="fdq-result">' +
@@ -913,8 +975,13 @@
 
     html += "</div>";
 
+    var q7Answer = this.state.answers['q7'] || [];
+    var isSubscriber = q7Answer.indexOf('q7_subscribe') > -1;
+
     html += '<div class="fdq-result__cta">' +
-      '<button type="button" class="btn btn--primary fdq-fast-path" data-archetype="' + archetype + '">Add my routine to cart</button>' +
+      '<button type="button" class="btn btn--primary fdq-fast-path" data-archetype="' + archetype + '">' +
+      (isSubscriber ? 'Subscribe & checkout' : 'Add my routine to cart') +
+      '</button>' +
       '<button type="button" class="btn btn--soft fdq-save-for-later" data-action="go-step" data-step="email">Email me this plan instead</button>' +
       '</div>';
 
@@ -953,7 +1020,8 @@
     var fastPathBtn = this.contentEl.querySelector(".fdq-fast-path");
     if (fastPathBtn) {
       fastPathBtn.addEventListener("click", function () {
-        addBundleToCart(fastPathBtn.dataset.archetype, self.dl);
+        var dest = isSubscriber ? "/checkout" : "/cart";
+        addBundleToCart(fastPathBtn.dataset.archetype, self.dl, dest);
       });
     }
   };

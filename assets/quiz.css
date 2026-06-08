@@ -490,8 +490,20 @@
 
 .fdq-reco__why { color: var(--fd-brand); font-size: 13px; font-weight: 600; font-style: italic; margin: 4px 0 4px; }
 
+.fdq-resume-banner {
+  background: var(--fd-brand-soft);
+  border: 1px solid var(--fd-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin: 0 auto 16px;
+  max-width: 520px;
+  color: var(--fd-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .fdq-landing { text-align: center; }
-.fdq-landing__hero-img { width: 100% height: auto; border-radius: var(--radius-lg); margin: 24px auto; display: block; }
+.fdq-landing__hero-img { width: 100%; height: auto; border-radius: var(--radius-lg); margin: 24px auto; display: block; }
 .fdq-landing__cta { margin-top: 8px; }
 
 @media (min-width: 768px) {
